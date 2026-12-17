@@ -63,9 +63,6 @@ Korelasi dengan KPI mengarah ke "Dampak Nyata": Pola log yang aneh secara statis
 ![Placeholder](colab1.png)
 ![Placeholder](colab2.png)
 
-**Contoh jika error:**
-Muncul `ModuleNotFoundError: No module named 'tensorflow_datasets'`. Saya menambahkan sel `pip install tensorflow-datasets`, lalu menjalankan ulang notebook dari atas. Setelah itu, notebook berjalan.
-
 ## 9. Sumber
 1. Shilin He, Qingwei Lin, Jian-Guang Lou, Hongyu Zhang, Michael R. Lyu, & Dongmei Zhang. (2018). Identifying Impactful Service System Problems via Log Analysis. https://doi.org/10.3389/fpls.2016.01419
 2. Repositori log3c : https://github.com/logpai/Log3C/
