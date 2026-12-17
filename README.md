@@ -61,6 +61,7 @@ Korelasi dengan KPI mengarah ke "Dampak Nyata": Pola log yang aneh secara statis
 **Notebook yang dicoba:** log3c pada log Linux dengan 2k baris di Google Colab.
 
 ![Placeholder](colab1.png)
+
 ![Placeholder](colab2.png)
 
 ## 9. Sumber
