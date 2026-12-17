@@ -9,7 +9,7 @@
 ---
 
 ## 1. Permasalahan
-Sistem layanan yang bermasalah dapat memengaruhi operasional bisnis bahkan dapat menimbulkan kan kerugian yang besar. Namun untuk mengidentifikasi engineer perlu membaca log sistem yang besar dan memiliki ribuan atau jutaan event per satu waktu tertentu sehingga memakan banyak waktu dan tenaga. Pada paper ini penulis ingin membuat model yang dapat menganalisis log sehingga dapat mengidentifikasi kesehatan sistem dengan cepat dan tepat.
+Sistem layanan yang bermasalah dapat memengaruhi operasional bisnis, bahkan dapat menimbulkan kerugian yang besar. Namun, untuk mengidentifikasi engineer perlu membaca log sistem yang besar dan memiliki ribuan atau jutaan event pada waktu tertentu, sehingga memakan banyak waktu dan tenaga. Pada paper ini, penulis ingin membuat model yang dapat menganalisis log sehingga dapat mengidentifikasi kesehatan sistem dengan cepat dan tepat.
 
 **Jenis data:** Text
 
@@ -29,9 +29,9 @@ Paper ini memakai metode Log3C untuk mengidentifikasi masalah sistem layanan yan
 ## 4. Alur Proses
 1. **Data:** 
 - Ril log pada suatu sistem layanan daring yang berskala besar yang memuat informasi waktu, ID/Tugas, serta status.
-- KPI metric availibility layanan pada interval waktu yang sama dengan log yang menjadi acuan untuk menilai pola log yang berdampak pada sistem layanan.
+- KPI metric availability layanan pada interval waktu yang sama dengan log yang menjadi acuan untuk menilai pola log yang berdampak pada sistem layanan.
 2. **Pra-pemrosesan:** 
-- Log parsing pembersihan pada nilai dinamis yang seling berubah seperti IP, URL, Timestamp. Lalu message pada log dikelompokkan menjadi tipe log event. 
+- Log parsing pembersihan pada nilai dinamis yang selalu berubah seperti IP, URL, timestamp. Lalu, message pada log dikelompokkan menjadi tipe log event. 
 - Pembentukan log sequence untuk pembentukan log dalam rentang waktu yang sama dan memiliki ID tugas yang sama dirangkai menjadi urutan event.
 - Deduplikasi berulang: Event yang muncul berulang secara berdekatan diringkas agar pola retry atau loop tidak menggelembungkan panjang urutan.
 - Vektorisasi urutan: Tiap log sequence diubah menjadi vektor berbobot per tipe event dengan memadukan bobot kelangkaan (IDF + fungsi sigmoid) dan bobot pengaruh event terhadap KPI (dari model regresi frekuensi event per interval waktu terhadap nilai KPI).
@@ -41,29 +41,30 @@ Paper ini memakai metode Log3C untuk mengidentifikasi masalah sistem layanan yan
 4. **Evaluasi:** 
 - Dataset & skenario: Diuji pada data log dan KPI riil dari sistem layanan daring berskala besar serta penerapan operasional di Microsoft.
 - Metrik akurasi & kualitas klaster: Precision, Recall, dan F1-Measure untuk mengukur ketepatan deteksi masalah sistem yang berdampak.
-Normalized Mutual Information (NMI) untuk menilai kesesuaian hasil pengelompokan masalah terhadap label/insiden acuan.
-- Perbandingan baseline & efisiensi: Dibandingkan dengan pendekatan pembanding (seperti klasterisasi standar tanpa cascading / Log3C-SC) serta diukur waktu eksekusi dan skalabilitasnya terhadap ukuran data log.
+Normalized Mutual Information (NMI) digunakan untuk menilai kesesuaian hasil pengelompokan masalah terhadap label/insiden acuan.
+- Perbandingan baseline & efisiensi: Dibandingkan dengan pendekatan pembanding (seperti klasterisasi standar tanpa cascading/Log3C-SC) serta diukur waktu eksekusi dan skalabilitasnya terhadap ukuran data log.
 
 ## 5. Kelebihan
-* Akurasi sangat tinggi pada data uji (99,35%).
-* Dataset besar dan terbuka, sehingga penelitian bisa diulang orang lain.
-* Pendekatannya membuka jalan untuk diagnosis penyakit tanaman lewat ponsel.
+* Memisahkan masalah berdampak dari anomali tak berbahaya.
+* Skalabilitas tinggi lewat cascading clustering.
+* Ringan dan tanpa ketergantungan pada deep learning.
+* Menangkap konteks alur eksekusi (log sequence).
 
 ## 6. Keterbatasan
-* Foto diambil di laboratorium dengan latar belakang seragam.
-* Saat diuji dengan foto dari kondisi nyata, akurasi turun menjadi sekitar 31,4%.
-* Perlu data yang lebih beragam agar bisa dipakai langsung di lapangan.
+* Bergantung pada metrik KPI eksternal.
+* Mengasumsikan pengelompokan sekuens yang jelas.
 
 ## 7. Insight
-Model yang sangat akurat di laboratorium belum tentu bagus di dunia nyata. Untuk *mini project*, saya perlu memastikan data latih mirip dengan kondisi saat model dipakai, misalnya menambah foto daun yang diambil langsung di kebun dengan pencahayaan dan latar belakang yang berbeda-beda.
+Korelasi dengan KPI mengarah ke "Dampak Nyata": Pola log yang aneh secara statistik tidak selalu berdampak ke layanan. Dengan mengaitkan cluster sekuens log terhadap KPI per interval waktu, Log3C memberi insight pola log mana yang paling sering muncul bersamaan dengan memburuknya metrik sistem—sehingga tim ops/analis bisa memprioritaskan investigasi pada masalah yang berdampak.
 
 ## 8. Uji Coba di Google Colab
-**Notebook yang dicoba:** (contoh) notebook klasifikasi PlantVillage dengan CNN di Google Colab.
+**Notebook yang dicoba:** log3c pada log Linux dengan 2k baris di Google Colab.
 
-*(Di sini mahasiswa menempelkan screenshot hasil, misalnya grafik akurasi atau contoh prediksi.)*
+*(Asset/colab1)*
+*(Asset/colab2)*
 
 **Contoh jika error:**
-Muncul `ModuleNotFoundError: No module named 'tensorflow_datasets'`. Saya menambahkan sel `pip install tensorflow-datasets`, lalu menjalankan ulang notebook dari atas. Setelah itu notebook berjalan.
+Muncul `ModuleNotFoundError: No module named 'tensorflow_datasets'`. Saya menambahkan sel `pip install tensorflow-datasets`, lalu menjalankan ulang notebook dari atas. Setelah itu, notebook berjalan.
 
 ## 9. Sumber
 1. Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using Deep Learning for Image-Based Plant Disease Detection. *Frontiers in Plant Science*, 7, 1419. https://doi.org/10.3389/fpls.2016.01419
