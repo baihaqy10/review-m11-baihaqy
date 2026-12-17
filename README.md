@@ -60,8 +60,8 @@ Korelasi dengan KPI mengarah ke "Dampak Nyata": Pola log yang aneh secara statis
 ## 8. Uji Coba di Google Colab
 **Notebook yang dicoba:** log3c pada log Linux dengan 2k baris di Google Colab.
 
-*(Asset/colab1)*
-*(Asset/colab2)*
+*(colab1.png)*
+*(colab2.png)*
 
 **Contoh jika error:**
 Muncul `ModuleNotFoundError: No module named 'tensorflow_datasets'`. Saya menambahkan sel `pip install tensorflow-datasets`, lalu menjalankan ulang notebook dari atas. Setelah itu, notebook berjalan.
